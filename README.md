@@ -42,15 +42,24 @@ poc-monitor-viagem/
 
 Teste Rápido (5 comandos)
 
-Execute os comandos abaixo na raiz do projeto para criar o ambiente, instalar dependências e rodar a POC na data de referência (2026-12-14):
+## Configuração do Ambiente
 
+Execute estes comandos uma vez na raiz do projeto (`poc-monitor-viagem`) para preparar o ambiente:
+
+```bash
 python -m venv .venv
 source .venv/bin/activate  # No Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env       # Edite o .env e adicione sua GEMINI_API_KEY
-python -m src.main --pasta-dados dados --data-ref 2026-12-14
+cp .env.example .env
+```
 
+python -m venv .venv: cria um ambiente virtual isolado na pasta .venv para não misturar pacotes do projeto com o Python global do sistema.
 
+source .venv/bin/activate (ou .venv\Scripts\Activate.ps1 no Windows): ativa o ambiente virtual para que python e pip usem o ambiente isolado do projeto.
+
+pip install -r requirements.txt: instala todas as dependências listadas no requirements.txt (como Pydantic e o SDK do Gemini).
+
+cp .env.example .env: copia o arquivo modelo .env.example para .env (que é ignorado pelo Git); em seguida, abra o .env e preencha sua GEMINI_API_KEY.
 Comandos Adicionais
 
 Simulação do dia seguinte (2026-12-15 com atualizações)
@@ -59,9 +68,27 @@ Aplica o arquivo dados/atualizacoes_2026-12-15.csv e reavalia todos os alunos na
 
 python -m src.main --pasta-dados dados --data-ref 2026-12-15 --atualizacoes dados/atualizacoes_2026-12-15.csv
 
+Execução e Testes
+Com o ambiente ativo e o .env configurado, use os comandos abaixo conforme o objetivo:
 
-Execução dos testes e Golden Set
+1. Rodar os testes automatizados e o Golden Set
 
-Valida todas as regras de negócio, casos de borda, casos ambíguos e tentativas adversariais:
-
+```bash
 python -m unittest discover -s tests -v
+```
+
+Executa os testes unitários, casos de borda, cenários ambíguos e testes adversariais para garantir que as regras determinísticas e os guardrails funcionam como esperado.
+
+2. Executar o monitor na data de referência (2026-12-14)
+
+```bash
+python -m src.main --pasta-dados dados --data-ref 2026-12-14
+```
+Lê os dados iniciais dos 15 alunos e as regras em dados/, classifica os riscos em código (critico, atencao, pronto), gera rascunhos de intervenção com o Gemini apenas para os casos críticos e salva os resultados na pasta saida/ (relatorio_diario_2026-12-14.json e fila_aprovacao_2026-12-14.json, com aprovado: false).
+
+3. Simular o dia seguinte (2026-12-15) com atualizações
+
+```bash
+python -m src.main --pasta-dados dados --data-ref 2026-12-15 --atualizacoes dados/atualizacoes_2026-12-15.csv
+```
+Aplica as atualizações do arquivo dados/atualizacoes_2026-12-15.csv, reavalia todos os alunos na data 2026-12-15 (atualizando status conforme novas entregas/prazos) e gera os novos arquivos correspondentes na pasta saida/.
