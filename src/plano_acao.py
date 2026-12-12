@@ -150,7 +150,7 @@ def gerar_e_validar_plano(
     for _ in range(2):
         try:
             resposta = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt_usuario,
                 config=types.GenerateContentConfig(
                     system_instruction=SYSTEM_INSTRUCTION,
