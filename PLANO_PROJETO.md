@@ -15,7 +15,7 @@ O fluxo funciona de ponta a ponta em três etapas:
 
 2. Escopo
 
-Dentro do escopo
+Dentro do Escopo
 
 - Leitura dinâmica dos parâmetros da política em dados/prazos_preparacao.json.
 - Cálculo determinístico de prazos, pendências, motivos verificáveis e classificação (critico, atencao, pronto).
@@ -23,7 +23,7 @@ Dentro do escopo
 - Geração e validação em código de planos de intervenção em JSON via Gemini para casos críticos.
 - Registro auditável de fila de aprovação humana (aprovado_por, aprovado_em).
 
-Fora do escopo
+Fora do Escopo
 
 - Modelo preditivo de evasão ou cancelamento de alunos.
 - Envio real de mensagens (WhatsApp, e-mail ou SMS) ou escrita direta em CRM/ERP.
