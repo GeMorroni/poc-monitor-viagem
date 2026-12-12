@@ -1,6 +1,6 @@
 # POC — Projeto 07: Monitor de Prontidão para Viagem
 
-**Green Belt · IA Praxiana · Domínio: Preparação & Retenção**  
+**Green Belt · IA Praxian · Domínio: Preparação & Retenção**  
 **Integrantes:** Geovana Morroni e João Alberto Mariano
 
 Monitor automatizado para a equipe de Preparação da **New Tech Intercâmbio** (empresa fictícia). O sistema avalia diariamente o checklist pré-embarque dos alunos contratados contra os parâmetros oficiais da política, classifica o risco de cada aluno de forma determinística em código e aciona o Gemini apenas para redigir rascunhos de planos de intervenção em JSON validados para os casos críticos, mantendo aprovação humana obrigatória antes de qualquer envio.
