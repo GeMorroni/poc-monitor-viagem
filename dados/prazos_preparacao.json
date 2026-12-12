@@ -1,0 +1,19 @@
+{
+  "fonte": "Política da equipe de Preparação (fictícia), versão 2026.2",
+  "prazos_em_dias_antes_do_embarque": {
+    "passaporte_ate_dias_antes": 60,
+    "visto_aprovado_ate_dias_antes": 21,
+    "seguro_ate_dias_antes": 15,
+    "pagamento_quitado_ate_dias_antes": 30,
+    "video_preparacao_ate_dias_antes": 7
+  },
+  "passaporte_validade_minima_meses_apos_retorno": 6,
+  "janela_de_atencao_dias": 14,
+  "embarque_proximo_dias": 7,
+  "sem_interacao_max_dias": 30,
+  "status": {
+    "critico": "prazo vencido, embarque em 7 dias ou menos com pendência, visto negado ou entrevista depois do prazo do visto",
+    "atencao": "prazo vencendo em até 14 dias, parcela atrasada, passaporte que precisa ser renovado ou mais de 30 dias sem interação",
+    "pronto": "nada vencido nem vencendo em 14 dias; pendências com prazo mais longo continuam listadas no relatório"
+  }
+}

@@ -1,0 +1,8 @@
+aluno_id,campo,valor_novo
+T02,seguro_status,contratado
+T02,video_preparacao,assistido
+T03,pagamento_status,quitado
+T09,passaporte_status,valido
+T09,passaporte_validade,2036-12-10
+T08,passaporte_status,em_emissao
+T08,passaporte_validade,
